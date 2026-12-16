@@ -1,0 +1,29 @@
+name: examen-workflow
+
+on:
+  push:
+    branches:
+      - nueva-caracteristica
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Ejecutar tests
+        run: |
+          pip install pytest
+          pytest test.py
+
+      - name: Construir imagen
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
